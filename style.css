@@ -1,0 +1,329 @@
+/* =====================================================
+   متغيرات الألوان: نعرّف الألوان مرة واحدة هنا،
+   ثم نستخدمها في كل الملف بـ var(--الاسم)
+   فإذا أردنا تغيير لون المشروع نعدّل سطراً واحداً فقط
+   ===================================================== */
+:root {
+    --primary: #006566;        /* الأخضر المزرقّ الأساسي */
+    --primary-dark: #004a4b;   /* درجة أغمق للتدرج وعند تمرير الماوس */
+    --accent: #dbc199;         /* الرملي: لون مميز للمسات الصغيرة */
+    --bg: #f2f5f4;             /* خلفية الصفحة */
+    --card: #ffffff;           /* خلفية البطاقات */
+    --text: #1a2b2b;           /* لون النص الأساسي */
+    --muted: #5f7373;          /* لون النصوص الثانوية */
+    --border: #d9e4e1;         /* لون الحدود */
+    --danger: #c4443d;         /* لون الحذف والأخطاء */
+    --radius: 18px;            /* انحناء حواف البطاقات */
+    --shadow: 0 10px 30px rgba(0, 74, 75, 0.10); /* ظل ناعم موحّد */
+}
+
+/* حساب العرض مع الحشوة والحدود، وإلغاء الهوامش الافتراضية */
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* جسم الصفحة: خط عربي واضح، وخلفية فيها تدرج خفيف من الأعلى */
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    /* linear-gradient يرسم تدرجاً لونياً من لون إلى آخر */
+    background: linear-gradient(180deg, #e3efec 0, var(--bg) 260px);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* الحاوية الرئيسية: عرض أقصى وتوسيط في منتصف الصفحة */
+.container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 32px 18px 48px;
+}
+
+/* =====================================================
+   الترويسة: بطاقة ملوّنة بتدرج، بدل نص عادي على الخلفية
+   ===================================================== */
+.header {
+    position: relative;              /* حتى نضع الزخرفة داخلها */
+    overflow: hidden;                /* إخفاء ما يخرج عن حوافها */
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    text-align: center;
+    padding: 38px 24px 34px;
+    border-radius: var(--radius);
+    border-bottom: 5px solid var(--accent); /* خط رملي يميز أسفل الترويسة */
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+}
+
+/* زخرفة دائرية شفافة داخل الترويسة (::after عنصر وهمي يرسمه CSS دون HTML إضافي) */
+.header::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;              /* 50% تجعل المربع دائرة */
+    background: rgba(255, 255, 255, 0.08);
+    top: -130px;
+    inset-inline-end: -70px;         /* inset-inline-end = جهة نهاية السطر (اليسار في RTL) */
+}
+
+/* عنوان المشروع */
+.header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 0.5px;
+}
+
+/* الوصف تحت العنوان */
+.header p {
+    color: #d7e9e6;
+    margin-top: 6px;
+}
+
+/* =====================================================
+   البطاقات: بيضاء، حواف دائرية، ظل ناعم، وحد خفيف
+   ===================================================== */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+/* عنوان البطاقة مع خط رملي صغير بجانبه (::before عنصر وهمي قبل العنوان) */
+.card h2 {
+    font-size: 1.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 18px;
+    padding-inline-start: 12px;
+    border-inline-start: 4px solid var(--accent);
+}
+
+/* الصف العلوي: بطاقة الإحصائية أصغر وبطاقة النموذج أكبر */
+.top-row {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 22px;
+}
+
+/* بطاقة الإحصائية: ملوّنة بالتدرج نفسه لترتبط بالترويسة */
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border: none;
+}
+
+/* عنوان الإحصائية */
+.stat-card span {
+    color: #cfe4e0;
+}
+
+/* الرقم الكبير */
+.stat-card strong {
+    font-size: 3.4rem;
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+/* =====================================================
+   النموذج والحقول
+   ===================================================== */
+
+/* شبكة الحقول: تتوزع تلقائياً حسب عرض الشاشة */
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+/* عنوان كل حقل */
+.field label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+}
+
+/* حقول الإدخال والقائمة وحقل البحث */
+input,
+select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: #fbfdfc;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s; /* حركة ناعمة عند التركيز */
+}
+
+/* عند الضغط على الحقل: حدود بلون أساسي وهالة خفيفة حوله */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0, 101, 102, 0.15);
+}
+
+/* حقل البحث */
+.search {
+    margin-bottom: 16px;
+    border-radius: 999px;            /* قيمة كبيرة = حواف دائرية بالكامل (شكل كبسولة) */
+    padding-inline: 20px;
+}
+
+/* =====================================================
+   الأزرار
+   ===================================================== */
+
+/* زر الإضافة: بتدرج لوني وظل، ويتحرك قليلاً عند تمرير الماوس */
+.btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 101, 102, 0.30);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/* عند تمرير الماوس: يرتفع الزر قليلاً ويكبر ظله */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 101, 102, 0.35);
+}
+
+/* عند الضغط الفعلي: يعود لمكانه، فيشعر المستخدم بالضغطة */
+.btn:active {
+    transform: translateY(0);
+}
+
+/* زر الحذف: أحمر، أصغر، وبدون تدرج حتى لا ينافس زر الإضافة */
+.btn-danger {
+    background: var(--danger);
+    padding: 6px 16px;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.btn-danger:hover {
+    background: #a82f29;
+    box-shadow: none;
+}
+
+/* =====================================================
+   رسائل التنبيه: شريط ملوّن على الطرف يوضح نوع الرسالة
+   ===================================================== */
+.alert {
+    padding: 13px 18px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    border-inline-start: 5px solid;
+    font-weight: bold;
+}
+
+/* رسالة النجاح */
+.alert.success {
+    background: #e2f2ee;
+    color: #14532d;
+    border-color: var(--primary);
+}
+
+/* رسالة الخطأ */
+.alert.error {
+    background: #fdeceb;
+    color: #8f2620;
+    border-color: var(--danger);
+}
+
+/* =====================================================
+   الجدول
+   ===================================================== */
+
+/* غلاف يسمح بالتمرير الأفقي على الشاشات الصغيرة */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* خلايا الجدول */
+th,
+td {
+    padding: 13px 16px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;             /* منع انكسار النص داخل الخلية */
+}
+
+/* رؤوس الأعمدة: خلفية داكنة ونص أبيض */
+th {
+    background: var(--primary-dark);
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+/* تلوين الصفوف بالتناوب لتسهيل تتبّع الصف بالعين (nth-child(even) = الصفوف الزوجية) */
+tbody tr:nth-child(even) {
+    background: #f4f9f7;
+}
+
+/* تمييز الصف عند تمرير الماوس */
+tbody tr:hover {
+    background: #e6f1ee;
+}
+
+/* إزالة الحد السفلي عن آخر صف حتى لا يتضاعف مع حد الغلاف */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* رسالة عدم وجود سجلات: إطار متقطع يوحي بمكان فارغ ينتظر المحتوى */
+.empty {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--muted);
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    background: #fbfdfc;
+}
+
+/* السمة hidden يجب أن تعمل حتى مع الأصناف الأخرى */
+[hidden] {
+    display: none;
+}
+
+/* =====================================================
+   الجوال: البطاقات فوق بعضها، والعناوين أصغر
+   ===================================================== */
+@media (max-width: 700px) {
+    .top-row {
+        grid-template-columns: 1fr;
+    }
+    .header h1 {
+        font-size: 1.6rem;
+    }
+    .card {
+        padding: 18px;
+    }
+}
